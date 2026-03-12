@@ -1,0 +1,28 @@
+{
+  "name": "desquehacerados",
+  "version": "1.0.0",
+  "description": "Menos scroll, más calle. Planes sociales cerca de ti.",
+  "scripts": {
+    "build": "node -e \"const fs=require('fs'); ['index.html','manifest.json','sw.js','supabase-config.js'].forEach(f=>fs.copyFileSync(f,'www/'+f)); try{fs.copyFileSync('supabase-config.example.js','www/supabase-config.example.js')}catch{}; fs.cpSync('icons','www/icons',{recursive:true,force:true});\"",
+    "build:netlify": "node scripts/build-netlify.js",
+    "serve": "npx serve .",
+    "serve:dist": "npx serve dist",
+    "cap:init": "npx cap init",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "cap:open:ios": "npx cap open ios"
+  },
+  "capacitor": {
+    "appId": "com.desquehacerados.app",
+    "appName": "Desquehacerados",
+    "webDir": "www"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.2.0",
+    "@capacitor/cli": "^8.2.0",
+    "@capacitor/core": "^8.2.0",
+    "@capacitor/ios": "^8.2.0"
+  }
+}
